@@ -27,10 +27,10 @@ export async function generateMetadata({ params }: { params: Promise<{ hisse: st
   if (!cfg) return {};
   const title = cfg.index
     ? "BIST 100 Canlı — Endeks Kaç Puan? Güncel XU100 Değeri"
-    : `${cfg.name} (${cfg.ticker}) Hisse Fiyatı — Canlı ${cfg.ticker} Grafiği`;
+    : `${cfg.name} (${cfg.ticker}) Hisse Fiyatı — Canlı Grafik ve Kaç TL?`;
   const description = cfg.index
     ? "BIST 100 endeksi şu an kaç puan? Borsa İstanbul ana endeksinin güncel değeri, günlük değişimi ve TradingView canlı grafiği."
-    : `${cfg.name} (${cfg.ticker}) hisse senedi güncel fiyatı, günlük değişim oranı ve TradingView canlı grafiği.`;
+    : `${cfg.name} (${cfg.ticker}) hisse senedi güncel fiyatı ne kadar, kaç TL? Canlı ${cfg.ticker} grafiği, günlük değişim, 52 haftalık aralık ve temettü bilgisi.`;
   return {
     title,
     description,
@@ -131,6 +131,13 @@ export default async function HisseDetail({ params }: { params: Promise<{ hisse:
               </div>
             )}
             {d.updatedAt && <div className="market-updated">Son güncelleme: {fmtUpdated(d.updatedAt)}</div>}
+            <p className="market-prose">
+              {cfg.name} ({cfg.ticker}) {cfg.index ? "endeksinin" : "hissesinin"} güncel değeri {money(d.price)};{" "}
+              {d.changePct != null ? `günlük değişim ${pctText(d.changePct)}` : "günlük değişim verisi alınamadı"}.{" "}
+              {cfg.index
+                ? "Bu sayfa BIST 100 endeksinin canlı değerini, günlük değişimini ve 52 haftalık istatistiklerini gösterir."
+                : `${cfg.name}, Borsa İstanbul'da ${cfg.ticker} koduyla işlem görür; aşağıda canlı grafik, günlük ve 52 haftalık fiyat aralığı ile temettü bilgisi yer alır.`}
+            </p>
           </>
         ) : (
           <div className="market-na market-na-lg">

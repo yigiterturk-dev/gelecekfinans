@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
   const { pair } = await params;
   const cfg = FX_PAIRS[pair];
   if (!cfg) return {};
-  const title = `${cfg.label} Kuru — 1 ${cfg.base} Kaç TL? Güncel Referans Kur (${cfg.base}/TRY)`;
-  const description = `Güncel ${cfg.long} referans kuru. 1 ${cfg.base} kaç TL? Önceki iş gününe göre değişim, TCMB alış-satış kurları ve 30 günlük grafik.`;
+  const title = `${cfg.label} Kuru — 1 ${cfg.base} Kaç TL? Serbest Piyasa ve TCMB Alış-Satış`;
+  const description = `Güncel ${cfg.long} serbest piyasa kuru: 1 ${cfg.base} kaç TL? TCMB döviz alış-satış kurları, önceki iş gününe göre değişim ve 30 günlük grafik.`;
   return {
     title,
     description,
@@ -99,7 +99,7 @@ export default async function DovizDetail({ params }: { params: Promise<{ pair: 
           <span className="market-flag market-flag-lg" aria-hidden>{cfg.flag}</span>
           <div>
             <h1 className="market-hero-title">{cfg.label} ({cfg.base}/TRY) Kuru</h1>
-            <p className="market-hero-sub">1 {cfg.base} kaç TL? Güncel {cfg.label} referans kuru ve günlük değişim</p>
+            <p className="market-hero-sub">1 {cfg.base} kaç TL? Güncel {cfg.label} serbest piyasa kuru, TCMB alış-satış ve günlük değişim</p>
           </div>
         </div>
 

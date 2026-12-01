@@ -12,6 +12,12 @@ export const revalidate = 3600;
 
 const BASE = "https://gelecekfinans.com";
 
+// 301 ile başka bir sayfaya yönlenen eski makaleler sitemap'e girmez; Google'a
+// yönlenen bir adresi "indeksle" diye bildirmek tarama bütçesini boşa harcar.
+const REDIRECTED_ARTICLE_SLUGS = new Set([
+  "halka-arz-nedir-ve-halka-arzlara-nasil-katilinir",
+]);
+
 /**
  * Editoryal metnin en son değiştiği tarihler.
  *
@@ -63,8 +69,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       take: 5000,
       select: { slug: true, category: true, publishedAt: true, updatedAt: true, imageUrl: true, automationMeta: true },
     });
-    // İnce sayfa işaretli (noindex) yazılar sitemap'e girmez.
-    articles = articles.filter((a) => !isSeoNoindex(a.automationMeta));
+    // İnce sayfa işaretli (noindex) yazılar ve başka sayfaya yönlenen eski
+    // makaleler sitemap'e girmez.
+    articles = articles.filter(
+      (a) => !isSeoNoindex(a.automationMeta) && !REDIRECTED_ARTICLE_SLUGS.has(a.slug),
+    );
   } catch (err) {
     console.error("[sitemap] makale sorgusu başarısız, statik girdilerle devam:", err);
   }

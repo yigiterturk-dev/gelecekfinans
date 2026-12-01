@@ -52,6 +52,18 @@ const nextConfig = {
       { protocol: "https", hostname: "quickchart.io" },
     ],
   },
+  async redirects() {
+    return [
+      // Eski halka arz makalesi ile /halka-arz rehberi aynı niyete oynuyordu
+      // (kanibalizasyon). Makale "halka arz hisse" sorgusunda 1.4. sıradaydı;
+      // kalıcı 301 ile otoritesini daha zengin rehber sayfasına aktarıyoruz.
+      {
+        source: "/halka-arz-nedir-ve-halka-arzlara-nasil-katilinir",
+        destination: "/halka-arz",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       // Tüm yollar için temel güvenlik header'ları.
