@@ -62,6 +62,13 @@ const nextConfig = {
         destination: "/halka-arz",
         permanent: true,
       },
+      // GSC (27.12): "brüt maaş hesaplama" poz 21'de ama gösterimler 404'e gidiyor;
+      // makale "-tam-rehber" ekiyle taşınmış, eski slug sitemap ve DB iç linklerinde kalmış.
+      {
+        source: "/brut-maastan-net-maas-nasil-hesaplanir",
+        destination: "/brut-maastan-net-maas-nasil-hesaplanir-tam-rehber",
+        permanent: true,
+      },
     ];
   },
   async headers() {

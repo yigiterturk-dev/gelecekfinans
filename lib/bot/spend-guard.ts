@@ -70,6 +70,20 @@ export async function reserveModelSpend(args: {
 
       const costUsd = metadata?.costUsd;
       const unpricedModels = metadata?.unpricedModels;
+      // 2026-12-15: bu sürümün çağrıları gönderilmeden ÖNCE tam rezervasyonla
+      // fiyatlandı (spendGuardVersion 1). Sağlayıcı hatası alan denemelerin
+      // usage döndürmemesi muhasebe boşluğu değildir — rezervasyon zaten
+      // üst sınırı tutuyor. Bu yüzden yalnızca "fiyatı bilinmeyen model"
+      // gerçek bir risk: o durumda gün kapanır. Eski kayıtlarda ise tam
+      // muhasebe aranır.
+      if (metadata?.spendGuardVersion === 1) {
+        if (!Array.isArray(unpricedModels) || unpricedModels.length > 0) {
+          throw new AIBudgetLimitError(
+            "Bugünkü kullanımda fiyatı bilinmeyen model var; doğru toplam bilinmediği için yeni model isteği gönderilmedi.",
+          );
+        }
+        continue;
+      }
       if (
         metadata?.costIsComplete !== true ||
         metadata.callsWithoutUsage !== 0 ||
@@ -80,9 +94,7 @@ export async function reserveModelSpend(args: {
           "Bugünkü geçmiş kullanım kaydı eksik; doğru toplam bilinmediği için yeni model isteği gönderilmedi.",
         );
       }
-      // Calls made by this version were already charged at their full
-      // preflight reservation. Legacy cost events have no such reservation.
-      if (metadata.spendGuardVersion !== 1) spentTodayUsd += costUsd;
+      spentTodayUsd += costUsd;
     }
 
     const nextTotalUsd = spentTodayUsd + estimate.costUsd;

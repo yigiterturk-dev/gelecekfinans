@@ -38,6 +38,11 @@ const PRICES: Record<string, ModelPrice> = {
   "gpt-5": { input: 1.25, cachedInput: 0.125, output: 10 },
   "gpt-5-mini": { input: 0.25, cachedInput: 0.025, output: 2 },
   "gpt-5-nano": { input: 0.05, cachedInput: 0.005, output: 0.4 },
+  // 2026-12-15: gpt-5-mini/nano emekliye ayrıldı (404); halefleri. Fiyatlar
+  // muhafazakâr (yüksek) tutulur: bütçe freni gerçekten harcamadan ÖNCE durdursun.
+  "gpt-5.4": { input: 1.5, cachedInput: 0.15, output: 12 },
+  "gpt-5.4-mini": { input: 0.5, cachedInput: 0.05, output: 4 },
+  "gpt-5.4-nano": { input: 0.1, cachedInput: 0.01, output: 0.8 },
   "gpt-4o": { input: 2.5, cachedInput: 1.25, output: 10 },
   "gpt-4o-mini": { input: 0.15, cachedInput: 0.075, output: 0.6 },
   // Google Gemini API standard paid tier; free tier usage is not billable.

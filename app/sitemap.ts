@@ -16,6 +16,7 @@ const BASE = "https://gelecekfinans.com";
 // yönlenen bir adresi "indeksle" diye bildirmek tarama bütçesini boşa harcar.
 const REDIRECTED_ARTICLE_SLUGS = new Set([
   "halka-arz-nedir-ve-halka-arzlara-nasil-katilinir",
+  "brut-maastan-net-maas-nasil-hesaplanir",
 ]);
 
 /**

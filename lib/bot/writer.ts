@@ -143,7 +143,7 @@ export function resolveArticleAIConfig(
         // Yedek adlar OpenAI'da gerçekten var olan modeller olmalı. Uydurma bir
         // ada düşersek env silindiği anda bot sessizce model_not_found ile ölür.
         writerModel: env.OPENAI_ARTICLE_MODEL || "gpt-5",
-        verifierModel: env.OPENAI_VERIFIER_MODEL || "gpt-5-mini",
+        verifierModel: env.OPENAI_VERIFIER_MODEL || "gpt-5.4-nano",
       };
 }
 
@@ -190,7 +190,7 @@ export function supportsReasoningEffort(model: string): boolean {
   return /^(gpt-5|o[134])/.test(model);
 }
 
-type ReasoningEffort = "minimal" | "low" | "medium" | "high";
+type ReasoningEffort = "none" | "minimal" | "low" | "medium" | "high";
 
 /**
  * Yazar çağrısı için düşünme seviyesi env'den gelir (OPENAI_WRITER_EFFORT).
@@ -198,7 +198,13 @@ type ReasoningEffort = "minimal" | "low" | "medium" | "high";
  * (varlık alt sınırı 600) → yazar "low"a alınabilsin diye. Doğrulayıcı minimal kalır.
  */
 function reasoningParam(model: string, effort: ReasoningEffort = "minimal") {
-  return supportsReasoningEffort(model) ? { reasoning: { effort } } : {};
+  if (!supportsReasoningEffort(model)) return {};
+  // 2026-12-15: gpt-5.4 ailesi "minimal" seviyesini reddediyor
+  // (unsupported_value; kabul edilenler: none/low/medium/high/xhigh).
+  // Eski gpt-5-mini'de "minimal" vardı; haleflerinde karşılığı "none".
+  const yeniAile = /^gpt-5\.[4-9]/.test(model);
+  const etkin: ReasoningEffort = yeniAile && effort === "minimal" ? "none" : effort;
+  return { reasoning: { effort: etkin } };
 }
 
 function writerEffort(): ReasoningEffort {

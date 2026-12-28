@@ -8,7 +8,7 @@ import { withBotRequestSignal } from "@/lib/bot/request-context";
 
 export const maxDuration = 300;
 const PRIVATE_HEADERS = { "Cache-Control": "private, no-store, max-age=0" };
-const WEEKLY_NEWS_LIMIT = 3;
+const WEEKLY_NEWS_LIMIT = Number(process.env.WEEKLY_NEWS_LIMIT || 21);
 
 export async function GET(req: NextRequest) {
   const secret = process.env.CRON_SECRET;
