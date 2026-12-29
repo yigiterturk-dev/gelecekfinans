@@ -428,6 +428,91 @@ const GUIDES: Record<string, Block[]> = {
       ],
     },
   ],
+  "kdv-hesaplama": [
+    {
+      h: "KDV hariç tutar ile KDV dahil tutar arasındaki fark",
+      p: [
+        "KDV hariç tutar, satıcının mal veya hizmet için aldığı çıplak bedeldir; KDV bunun üzerine oran kadar eklenir. KDV dahil tutar ise faturada görünen, müşterinin ödediği toplamdır. İkisi arasındaki fark yalnızca KDV payıdır ve bu pay satıcıya değil, tahsil edilip beyan edilmek üzere devlete aittir.",
+        "Uygulamada en sık hata, KDV dahil tutardan neti bulurken oranı doğrudan çıkarmaktır: 1.200 TL'den %20 düşünce 960 TL bulunur, oysa doğru net 1.000 TL'dir. Çünkü %20 oranı net tutarın üzerine uygulanır, brüt tutarın üzerinden geri alınmaz.",
+      ],
+      table: {
+        head: ["KDV oranı", "1.000 TL net", "KDV payı", "Brüt toplam"],
+        rows: [["%1", "1.000,00", "10,00", "1.010,00"], ["%10", "1.000,00", "100,00", "1.100,00"], ["%20", "1.000,00", "200,00", "1.200,00"]],
+      },
+    },
+    {
+      h: "Faturada hangi oran kullanılır?",
+      p: [
+        "Oran, ürün veya hizmetin tabi olduğu listeye göre belirlenir; temel gıdadan bilişim hizmetine kadar farklı dilimler vardır ve liste zamanla değişir. Bu yüzden araç oranı sizin seçiminize bırakır, sabit bir oran varsaymaz.",
+        "Bir işlemde birden fazla kalem varsa her kalem kendi oranıyla hesaplanır; toplam KDV, kalemlerin KDV paylarının toplamıdır. Tek bir ortalama almak faturayı hatalı yapar.",
+      ],
+    },
+  ],
+  "yuzde-hesaplama": [
+    {
+      h: "Yüzde hesabının üç temel biçimi",
+      p: [
+        "Bir sayının yüzdesi: sayı × oran / 100. İndirim, faiz payı, komisyon gibi \"tutarın şu kadarı\" sorularının cevabı budur.",
+        "İki değer arasındaki değişim: (yeni − eski) / |eski| × 100. Fiyat artışı, maaş zammı, ciro büyümesi bu kalıpla ölçülür; sonuç negatifse azalıştır.",
+        "Oran: pay / payda × 100. \"Bu ay giderlerin ne kadarı kira?\" gibi sorularda parçanın bütüne oranını verir.",
+      ],
+    },
+    {
+      h: "Yüzdelerle en sık yapılan iki hata",
+      p: [
+        "Birincisi yüzdeleri toplamak: üst üste %20 ve %10 artış, %30 artış değildir; 100 × 1,20 × 1,10 = 132, yani %32 artış olur. İndirimlerde de aynı kural geçerlidir ve toplam etki her zaman bileşik hesapla bulunur.",
+        "İkincisi tabanı karıştırmak: bir değerin %20 düşmesi ile aynı değerin %20 artması simetrik değildir. 100'ün %20 düşüşü 80 yapar; 80'in %20 artışı ise 96'da kalır. Yüzde her zaman uygulandığı tabana göre anlam kazanır.",
+      ],
+    },
+  ],
+  "indirim-hesaplama": [
+    {
+      h: "İndirim oranı ile indirimli fiyat ilişkisi",
+      p: [
+        "İndirim oranı her zaman etiket fiyatına uygulanır: indirimli fiyat = etiket × (1 − oran/100). Bu yüzden aynı oran, pahalı üründe daha büyük bir tutar indirimi demektir.",
+        "Eski ve yeni fiyat biliniyorsa oran, indirilen tutarın eski fiyata bölünmesiyle bulunur. Vitrinde \"%50'ye varan indirim\" yazdığında gerçek oran, seçtiğiniz üründe bu hesabın verdiği sonuçtur.",
+      ],
+    },
+    {
+      h: "Kademeli indirimlerde doğru yöntem",
+      p: [
+        "Üst üste indirimler toplanmaz, sırayla uygulanır. %20 indirimli bir ürüne bir de %10 indirim yapılırsa toplam indirim %30 değil %28 olur; çünkü ikinci indirim, indirilmiş fiyat üzerinden hesaplanır.",
+        "Kupon, sepette ek indirim ve sadakat puanı gibi katmanlar da aynı şekilde sırayla uygulanır. Toplam indirim oranını bulmak için önce son fiyatı, sonra eski fiyata göre oranı hesaplamak gerekir.",
+      ],
+    },
+  ],
+  "yakit-maliyeti-hesaplama": [
+    {
+      h: "Yolun yakıt maliyeti nasıl çıkar?",
+      p: [
+        "Aracın ortalama tüketimi L/100 km olarak verilir; mesafe ile çarpılıp 100'e bölününce harcanacak litre bulunur. Litre fiyatıyla çarpım toplam yakıt maliyetini, mesafeye bölüm ise kilometre başına maliyeti verir.",
+        "Örnek: 300 km yol, 7,5 L/100 km ortalama tüketim ve 52 TL litre fiyatı için 22,5 litre ve 1.170 TL toplam; kilometre başına 3,90 TL.",
+      ],
+    },
+    {
+      h: "Hangi tüketim değeri girilmeli?",
+      p: [
+        "Üreticinin katalog değeri laboratuvar koşullarında ölçülür ve gerçek kullanımda genellikle daha düşük çıkar. Aracın kendi yol bilgisayarındaki uzun dönem ortalaması, yolculuğun niteliğine (şehir içi, otoyol, yüklü) göre daha gerçekçi bir tahmin verir.",
+        "Litre fiyatı da sabit değildir: il, marka ve dönem farkı sonucu değiştirir. Bu yüzden araç fiyatı kendisi hesaplamaz, sizin girdiğiniz fiyatı kullanır.",
+      ],
+    },
+  ],
+  "kar-marji-hesaplama": [
+    {
+      h: "Marj, kâr ve katlama: üç ayrı sayı",
+      p: [
+        "Kâr tutarı, satış fiyatı ile maliyet arasındaki farktır. Marj bu kârın satış fiyatına oranıdır; katlama (markup) ise aynı kârın maliyete oranıdır. Aynı işlemde üç sayı da farklı çıkar ve hangisinin konuşulduğu fiyatlamayı doğrudan etkiler.",
+        "Örnek: 600 TL maliyet, 1.000 TL satış. Kâr 400 TL, marj %40, katlama %66,7. Maliyete %100 eklenmiş bir fiyatta ise marj yalnızca %50'dir; \"maliyete %100 koydum, marjım %100\" cümlesi bu yüzden yanlıştır.",
+      ],
+    },
+    {
+      h: "Hedef marjdan fiyat koymak",
+      p: [
+        "Satış fiyatı = maliyet / (1 − hedef marj). %25 marj hedefleyen satıcı, maliyeti 0,75'e böler; %50 hedefleyen 0,5'e böler. Marj %100'e yaklaştıkça formülün paydası sıfıra yaklaşır, yani aynı kârı korumak için fiyat hızla büyür.",
+        "Pazaryeri komisyonu, kargo ve KDV satış fiyatının içinden düşüldüğü için gerçek marj, bu kalemler eklendikten sonra yeniden hesaplanmalıdır; aksi hâlde kâğıt üzerindeki marj kâra dönüşmez.",
+      ],
+    },
+  ],
 };
 
 export function toolGuide(slug: string): ReactNode {

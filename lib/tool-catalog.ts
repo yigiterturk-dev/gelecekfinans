@@ -14,6 +14,11 @@ export const TOOL_CATALOG = [
   { slug: "temettu-hesaplama", title: "Temettü Hesaplama", railLabel: "Temettü", desc: "Stopaj sonrası net temettü gelirini ve temettü verimini hesaplayın.", icon: "💵" },
   { slug: "bes-devlet-katkisi-hesaplama", title: "BES Devlet Katkısı", railLabel: "BES Devlet Katkısı", desc: "2026 BES katkınıza göre devlet katkısı tahminini ve yıllık tavanı hesaplayın.", icon: "🌱" },
   { slug: "oks-devlet-katkisi-hesaplama", title: "OKS Devlet Katkısı", railLabel: "OKS Devlet Katkısı", desc: "2026 OKS katkı payınıza göre devlet katkısı taahhüdünü ve başlangıç katkısını hesaplayın.", icon: "🏢" },
+  { slug: "kdv-hesaplama", title: "KDV Hesaplama", railLabel: "KDV", desc: "KDV hariç tutardan KDV dahil tutara veya tersine, %1, %10 ve %20 oranlarıyla hesaplayın.", icon: "🧾" },
+  { slug: "yuzde-hesaplama", title: "Yüzde Hesaplama", railLabel: "Yüzde", desc: "Bir sayının yüzdesini, iki değer arasındaki değişimi ve yüzde oranını hesaplayın.", icon: "％" },
+  { slug: "indirim-hesaplama", title: "İndirim Hesaplama", railLabel: "İndirim", desc: "İndirim oranından yeni fiyatı veya eski ve yeni fiyattan indirim oranını hesaplayın.", icon: "🏷️" },
+  { slug: "yakit-maliyeti-hesaplama", title: "Yakıt Maliyeti Hesaplama", railLabel: "Yakıt Maliyeti", desc: "Mesafe, ortalama tüketim ve litre fiyatıyla yolun yakıt maliyetini hesaplayın.", icon: "⛽" },
+  { slug: "kar-marji-hesaplama", title: "Kâr Marjı Hesaplama", railLabel: "Kâr Marjı", desc: "Maliyet ve satış fiyatından kâr marjını, kâr tutarını ve hedef marjdan satış fiyatını görün.", icon: "📐" },
 ] as const;
 
 export type ToolSlug = (typeof TOOL_CATALOG)[number]["slug"];

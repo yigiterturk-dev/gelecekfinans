@@ -466,6 +466,31 @@ const ARAC_FAQ: Record<string, FaqItem[]> = {
       a: "Kuyumcu fiyatına işçilik ve kâr marjı eklenir, ayrıca alış ile satış arasında makas bulunur. Bu araç ons altın ve güncel kur üzerinden ham değeri hesaplar; fiziki alım satımda ödenen veya alınan tutar bu değerin üstünde ya da altında olur.",
     },
   ],
+  "kdv-hesaplama": [
+    { q: "KDV hariç tutardan KDV dahil tutar nasıl bulunur?", a: "Net tutar (1 + oran/100) ile çarpılır. %20 için 1.000 TL net tutar 1.200 TL brüt olur; KDV payı 200 TL'dir." },
+    { q: "KDV dahil tutardan net tutar nasıl ayrılır?", a: "Brüt tutar (1 + oran/100) ile bölünür. %20 için 1.200 TL brüt tutarın neti 1.000 TL, KDV payı 200 TL'dir. KDV payını bulmak için brütten net çıkarılır." },
+    { q: "Hangi KDV oranı hangi işlemde kullanılır?", a: "Oran, ürün veya hizmetin tabi olduğu listeye göre belirlenir ve zamanla değişebilir; araçta %1, %10 ve %20 dilimleri hazır gelir. Faturada ürünün tabi olduğu oranı esas alın." },
+  ],
+  "yuzde-hesaplama": [
+    { q: "Bir sayının yüzdesi nasıl hesaplanır?", a: "Sayı ile yüzde oranı çarpılıp 100'e bölünür. 2.500 sayısının %15'i 2.500 × 15 / 100 = 375'tir." },
+    { q: "İki değer arasındaki yüzde değişim nasıl bulunur?", a: "(Yeni değer − eski değer) / |eski değer| × 100. 100'den 125'e çıkan değerin değişimi %25 artış; 100'e düşen 80'in değişimi %20 azalıştır." },
+    { q: "Yüzde artış ve azalış neden simetrik değildir?", a: "Oran her zaman başlangıç değerine göre hesaplandığı için: 100'ün %20 düşüşü 80 yapar, ama 80'in %20 artışı 96 eder. Başlangıç değeri değiştiğinde aynı oran aynı sonucu vermez." },
+  ],
+  "indirim-hesaplama": [
+    { q: "İndirimli fiyat nasıl hesaplanır?", a: "Etiket fiyatı × (1 − oran/100). 1.500 TL'lik üründe %25 indirim 375 TL'ye karşılık gelir; indirimli fiyat 1.125 TL olur." },
+    { q: "Eski ve yeni fiyattan indirim oranı nasıl bulunur?", a: "(Eski fiyat − yeni fiyat) / eski fiyat × 100. 1.500 TL'den 1.125 TL'ye inen fiyatta indirim oranı %25'tir." },
+    { q: "Üst üste indirim nasıl hesaplanır?", a: "Yüzdeler toplanmaz, sırayla uygulanır: %20 + %10 üst üste indirim, tek seferde %30 değil %28 eder (100 × 0,8 × 0,9 = 72)." },
+  ],
+  "yakit-maliyeti-hesaplama": [
+    { q: "Yolun yakıt maliyeti nasıl hesaplanır?", a: "Mesafe × (ortalama tüketim / 100) = harcanan litre; harcanan litre × litre fiyatı = toplam maliyet. 300 km, 7,5 L/100 km ve 52 TL/L için 22,5 litre ve 1.170 TL çıkar." },
+    { q: "Km başına yakıt maliyeti ne işe yarar?", a: "Toplam maliyeti mesafeye bölerek tek bir kilometrenin yakıt giderini verir; güzergâh veya iki araç karşılaştırmasında sabit bir ölçü sağlar." },
+    { q: "Şehir içi ve şehir dışı tüketim neden farklı sonuç verir?", a: "Ortalama tüketim hıza, trafiğe ve iklime göre değişir. Aynı mesafe için şehir içi değerini kullanmak daha gerçekçi sonuç verir; araç içi ortalama tüketim ekranı bu ölçüyü kendisi verir." },
+  ],
+  "kar-marji-hesaplama": [
+    { q: "Kâr marjı nasıl hesaplanır?", a: "(Satış fiyatı − maliyet) / satış fiyatı × 100. 600 TL maliyet, 1.000 TL satış fiyatı olan üründe kâr 400 TL, marj %40'tır." },
+    { q: "Marj ile maliyete eklenen oran (katlama) arasındaki fark nedir?", a: "Marj satış fiyatına, katlama maliyete göre hesaplanır. Maliyete %100 ekleyen satışta katlama %100 görünür ama marj yalnızca %50'dir; iki sayıyı karıştırmak fiyatlamada hata yaptırır." },
+    { q: "Hedef marjdan satış fiyatı nasıl bulunur?", a: "Satış fiyatı = maliyet / (1 − hedef marj/100). 600 TL maliyette %40 marj hedefi 600 / 0,6 = 1.000 TL satış fiyatı verir." },
+  ],
 };
 
 export function toolFaq(slug: string): FaqItem[] {

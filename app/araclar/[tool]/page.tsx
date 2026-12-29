@@ -24,6 +24,11 @@ import DividendCalculator from "@/components/calculators/DividendCalculator";
 import SalaryCalculator from "@/components/calculators/SalaryCalculator";
 import BesStateContributionCalculator from "@/components/calculators/BesStateContributionCalculator";
 import OksContributionCalculator from "@/components/calculators/OksContributionCalculator";
+import VatCalculator from "@/components/calculators/VatCalculator";
+import PercentCalculator from "@/components/calculators/PercentCalculator";
+import DiscountCalculator from "@/components/calculators/DiscountCalculator";
+import FuelCalculator from "@/components/calculators/FuelCalculator";
+import MarginCalculator from "@/components/calculators/MarginCalculator";
 
 // 1 saat: TÜİK açıklama günü (her ayın 3'ü 10:00) yeni oran en geç 1 saatte görünür.
 export const revalidate = 3600;
@@ -35,7 +40,7 @@ interface ToolDef {
   metaTitle: string;
   desc: string;
   intro: string;
-  component: "doviz" | "altin" | "kredi" | "mevduat" | "enflasyon" | "bilesik" | "hissekz" | "kira" | "emekli" | "memur" | "temettu" | "maas" | "bes" | "oks";
+  component: "doviz" | "altin" | "kredi" | "mevduat" | "enflasyon" | "bilesik" | "hissekz" | "kira" | "emekli" | "memur" | "temettu" | "maas" | "bes" | "oks" | "kdv" | "yuzde" | "indirim" | "yakit" | "marj";
   related: { href: string; label: string }[];
 }
 
@@ -165,6 +170,76 @@ const TOOLS: Record<ToolSlug, ToolDef> = {
       { href: "/araclar", label: "Tüm Araçlar" },
     ],
   },
+  "kdv-hesaplama": {
+    title: "KDV Hesaplama",
+    h1: "KDV Hesaplama — Hariç ve Dahil Tutar",
+    metaTitle: "KDV Hesaplama 2026 — KDV Hariç / Dahil Tutar Hesaplama",
+    desc: "Bir tutarın KDV hariç veya dahil karşılığını %1, %10 ve %20 oranlarıyla hesaplayın; KDV tutarını ve net-brüt farkını görün.",
+    intro:
+      "Hesap yönünü seçin, tutarı ve KDV oranını girin. Araç net tutarı, KDV tutarını ve brüt toplamı ayrı ayrı gösterir; fatura ve teklif yazarken iki yönlü kontrol yapabilirsiniz.",
+    component: "kdv",
+    related: [
+      { href: "/araclar/indirim-hesaplama", label: "İndirim Hesaplama" },
+      { href: "/araclar/kar-marji-hesaplama", label: "Kâr Marjı Hesaplama" },
+      { href: "/araclar", label: "Tüm Araçlar" },
+    ],
+  },
+  "yuzde-hesaplama": {
+    title: "Yüzde Hesaplama",
+    h1: "Yüzde Hesaplama — Artış, Azalış ve Oran",
+    metaTitle: "Yüzde Hesaplama — Bir Sayının Yüzdesi, Değişim ve Oran",
+    desc: "Bir sayının yüzdesini, iki değer arasındaki yüzde değişimini ve bir sayının diğerinin yüzde kaçı olduğunu hesaplayın.",
+    intro:
+      "Üç hesap türü tek araçta: sayının yüzdesi, iki değer arasındaki artış/azalış oranı ve pay-payda oranı. Sonuçlar ondalık duyarlılıkla gösterilir.",
+    component: "yuzde",
+    related: [
+      { href: "/araclar/enflasyon-hesaplama", label: "Enflasyon Hesaplama" },
+      { href: "/araclar/indirim-hesaplama", label: "İndirim Hesaplama" },
+      { href: "/araclar", label: "Tüm Araçlar" },
+    ],
+  },
+  "indirim-hesaplama": {
+    title: "İndirim Hesaplama",
+    h1: "İndirim Hesaplama — Oran ve Yeni Fiyat",
+    metaTitle: "İndirim Hesaplama — İndirim Oranı ve İndirimli Fiyat",
+    desc: "İndirim oranından yeni fiyatı ya da eski ve yeni fiyattan indirim oranını hesaplayın; indirim tutarını görün.",
+    intro:
+      "Etiket fiyatı ve indirim oranını girin ya da eski ve yeni fiyatı yazın. Araç indirimli fiyatı, indirilen tutarı ve gerçek indirim oranını birlikte gösterir.",
+    component: "indirim",
+    related: [
+      { href: "/araclar/kdv-hesaplama", label: "KDV Hesaplama" },
+      { href: "/araclar/kar-marji-hesaplama", label: "Kâr Marjı Hesaplama" },
+      { href: "/araclar", label: "Tüm Araçlar" },
+    ],
+  },
+  "yakit-maliyeti-hesaplama": {
+    title: "Yakıt Maliyeti Hesaplama",
+    h1: "Yakıt Maliyeti Hesaplama — Yol Ne Kadar Yakıyor?",
+    metaTitle: "Yakıt Maliyeti Hesaplama — Km Başına ve Toplam Yakıt Tutarı",
+    desc: "Mesafe, aracın ortalama tüketimi ve güncel litre fiyatıyla yolun toplam yakıt maliyetini ve km başına tutarı hesaplayın.",
+    intro:
+      "Yol mesafesini, aracın ortalama tüketimini (L/100 km) ve ödediğiniz litre fiyatını girin. Araç harcanacak yakıtı, toplam maliyeti ve kilometre başına maliyeti hesaplar.",
+    component: "yakit",
+    related: [
+      { href: "/araclar/kdv-hesaplama", label: "KDV Hesaplama" },
+      { href: "/araclar/yuzde-hesaplama", label: "Yüzde Hesaplama" },
+      { href: "/araclar", label: "Tüm Araçlar" },
+    ],
+  },
+  "kar-marji-hesaplama": {
+    title: "Kâr Marjı Hesaplama",
+    h1: "Kâr Marjı Hesaplama — Marj, Kâr ve Satış Fiyatı",
+    metaTitle: "Kâr Marjı Hesaplama — Maliyet ve Satış Fiyatından Marj",
+    desc: "Maliyet ve satış fiyatından kâr marjını, kâr tutarını ve maliyete göre katlamayı görün; hedef marjdan satış fiyatı hesaplayın.",
+    intro:
+      "İki yönlü hesap: maliyet ve satış fiyatından marjı bulun ya da hedef marjı yazıp satış fiyatını görün. Marj (satış üzerinden) ile katlama (maliyet üzerinden) ayrı gösterilir.",
+    component: "marj",
+    related: [
+      { href: "/araclar/indirim-hesaplama", label: "İndirim Hesaplama" },
+      { href: "/araclar/kdv-hesaplama", label: "KDV Hesaplama" },
+      { href: "/araclar", label: "Tüm Araçlar" },
+    ],
+  },
   "brut-net-maas-hesaplama": {
     title: "Brüt Net Maaş Hesaplama",
     h1: "Brüt Net Maaş Hesaplama 2026 — Brütten Nete, Netten Brüte",
@@ -282,6 +357,11 @@ function Calculator({ kind, cpi }: { kind: ToolDef["component"]; cpi: Cpi }) {
     case "maas": return <SalaryCalculator />;
     case "bes": return <BesStateContributionCalculator />;
     case "oks": return <OksContributionCalculator />;
+    case "kdv": return <VatCalculator />;
+    case "yuzde": return <PercentCalculator />;
+    case "indirim": return <DiscountCalculator />;
+    case "yakit": return <FuelCalculator />;
+    case "marj": return <MarginCalculator />;
   }
 }
 
