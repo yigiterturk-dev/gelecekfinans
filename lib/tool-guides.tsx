@@ -513,6 +513,34 @@ const GUIDES: Record<string, Block[]> = {
       ],
     },
   ],
+  "zam-hesaplama": [
+    {
+      h: "Zam oranı, enflasyon farkı ve reel artış",
+      p: [
+        "Zam, bir tutarın yeni değerinin eskisine oranıdır; enflasyon farkı ise fiyat endeksindeki değişimdir. Bir maaşa enflasyon kadar zam yapıldığında alım gücü korunur, artmaz. Reel artış, zam oranından enflasyon oranının çıkarılmasıyla yaklaşık olarak bulunur; kesin hesap için (1 + zam) / (1 + enflasyon) − 1 kullanılır.",
+        "Bu ayrım özellikle maaş görüşmelerinde önemlidir: %30 zam, %40 enflasyonda alım gücünde yaklaşık %7 düşüş demektir.",
+      ],
+    },
+  ],
+  "taksit-hesaplama": [
+    {
+      h: "Taksitli alışverişte gerçek maliyet",
+      p: [
+        "Vade farkı toplam tutara uygulandığında aylık taksit düşse bile toplam ödeme artar. Aynı ürünü 6 taksit yerine 12 taksitle almak, aylık yükü yarıya indirirken toplam maliyeti yükseltir. Karar verirken iki sayıya birlikte bakmak gerekir: aylık nakit akışı ve toplam fazla ödeme.",
+        "Vade farkı oranı kampanyadan kampanyaya değiştiği için araç sabit bir oran varsaymaz; faturadaki oranı girersiniz. Banka kredisiyle karşılaştırırken kredinin faizinin kalan bakiye üzerinden işlediğini unutmayın.",
+      ],
+    },
+  ],
+  "kira-getirisi-hesaplama": [
+    {
+      h: "Kira getirisi mi, değer artışı mı?",
+      p: [
+        "Konut yatırımında iki getiri kalemi vardır: kiradan gelen düzenli nakit akışı (kira getirisi) ve konutun kendi fiyat artışı (sermaye kazancı). Brüt kira getirisi, yıllık kiranın konut fiyatına oranıdır; büyükşehirlerde genellikle düşük, Anadolu'da daha yüksektir.",
+        "Yüksek kira getirisi tek başına iyi yatırım demek değildir: talebi düşen bir ilçede yüksek getiri, boş kalma riskiyle birlikte gelir. Net getiriyi hesaplarken aidat, bakım ve boş kalma süresini düşmek gerçek resmi verir.",
+      ],
+      ul: ["Brüt getiri: yıllık kira / fiyat", "Net getiri: (yıllık kira − yıllık gider) / fiyat", "Amortisman: fiyat / yıllık net kira"],
+    },
+  ],
 };
 
 export function toolGuide(slug: string): ReactNode {

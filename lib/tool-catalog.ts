@@ -19,6 +19,9 @@ export const TOOL_CATALOG = [
   { slug: "indirim-hesaplama", title: "İndirim Hesaplama", railLabel: "İndirim", desc: "İndirim oranından yeni fiyatı veya eski ve yeni fiyattan indirim oranını hesaplayın.", icon: "🏷️" },
   { slug: "yakit-maliyeti-hesaplama", title: "Yakıt Maliyeti Hesaplama", railLabel: "Yakıt Maliyeti", desc: "Mesafe, ortalama tüketim ve litre fiyatıyla yolun yakıt maliyetini hesaplayın.", icon: "⛽" },
   { slug: "kar-marji-hesaplama", title: "Kâr Marjı Hesaplama", railLabel: "Kâr Marjı", desc: "Maliyet ve satış fiyatından kâr marjını, kâr tutarını ve hedef marjdan satış fiyatını görün.", icon: "📐" },
+  { slug: "zam-hesaplama", title: "Zam Hesaplama", railLabel: "Zam", desc: "Mevcut tutar ve zam oranından yeni tutarı ya da iki tutardan zam oranını hesaplayın.", icon: "📈" },
+  { slug: "taksit-hesaplama", title: "Taksit Hesaplama", railLabel: "Taksit", desc: "Peşin fiyat, taksit sayısı ve vade farkıyla aylık taksiti ve toplam ödemeyi görün.", icon: "💳" },
+  { slug: "kira-getirisi-hesaplama", title: "Kira Getirisi Hesaplama", railLabel: "Kira Getirisi", desc: "Konut fiyatı ve aylık kiradan brüt/net kira getirisini ve amortisman süresini hesaplayın.", icon: "🔑" },
 ] as const;
 
 export type ToolSlug = (typeof TOOL_CATALOG)[number]["slug"];

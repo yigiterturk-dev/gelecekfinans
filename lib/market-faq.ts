@@ -491,6 +491,21 @@ const ARAC_FAQ: Record<string, FaqItem[]> = {
     { q: "Marj ile maliyete eklenen oran (katlama) arasındaki fark nedir?", a: "Marj satış fiyatına, katlama maliyete göre hesaplanır. Maliyete %100 ekleyen satışta katlama %100 görünür ama marj yalnızca %50'dir; iki sayıyı karıştırmak fiyatlamada hata yaptırır." },
     { q: "Hedef marjdan satış fiyatı nasıl bulunur?", a: "Satış fiyatı = maliyet / (1 − hedef marj/100). 600 TL maliyette %40 marj hedefi 600 / 0,6 = 1.000 TL satış fiyatı verir." },
   ],
+  "zam-hesaplama": [
+    { q: "Zam oranı nasıl hesaplanır?", a: "(Yeni tutar − eski tutar) / eski tutar × 100. 30.000 TL olan maaş 37.500 TL olduysa zam oranı %25'tir." },
+    { q: "Enflasyon farkı ile zam aynı şey mi?", a: "Hayır. Enflasyon farkı, fiyat endeksindeki artışı telafi eden kısımdır; zam ise işverenin veya sözleşmenin belirlediği artıştır. İkisi aynı oranda olmayabilir; enflasyon farkını ayrı araçla hesaplayın." },
+    { q: "Zam sonrası yıllık fark nasıl bulunur?", a: "Aylık fark 12 ile çarpılır. Ancak yıl içinde ikinci bir zam yapılırsa aylık farklar farklı olacağı için dönem dönem hesaplamak gerekir." },
+  ],
+  "taksit-hesaplama": [
+    { q: "Vade farklı taksit nasıl hesaplanır?", a: "Toplam ödeme = peşin fiyat × (1 + vade farkı/100); aylık taksit = toplam ödeme / taksit sayısı. 12.000 TL peşin fiyat, %12 vade farkı ve 12 taksitte toplam 13.440 TL, aylık 1.120 TL." },
+    { q: "Vade farkı ile kredi faizi aynı mı?", a: "Hayır. Vade farkı genellikle toplam tutara uygulanan basit bir orandır; banka kredisinde faiz, kalan bakiye üzerinden dönemsel olarak işler. Kredi taksidini kredi faizi aracıyla hesaplayın." },
+    { q: "Taksit sayısı arttıkça ne olur?", a: "Aylık taksit düşer ama vade farkı toplam tutara uygulandığı için toplam ödeme artar. Karar verirken aylık taksitin değil toplam maliyetin nasıl değiştiğine bakın." },
+  ],
+  "kira-getirisi-hesaplama": [
+    { q: "Brüt kira getirisi nasıl hesaplanır?", a: "Yıllık kira / konut fiyatı × 100. 4.500.000 TL'lik konut ayda 18.000 TL kira getiriyorsa yıllık 216.000 TL, brüt getiri %4,8'dir." },
+    { q: "Net kira getirisi neden daha düşük?", a: "Aidat, boş kalma süresi, bakım ve vergi gibi giderler brüt getiriden düşülür. Net getiri karar için daha gerçekçidir; brüt oran iki farklı konutu karşılaştırmak için hızlı bir ölçüdür." },
+    { q: "Amortisman süresi nasıl yorumlanır?", a: "Konut fiyatının yıllık net kiraya bölümü, kirayla kendini kaç yılda ödediğini gösterir. Türkiye'de büyükşehirlerde bu süre uzun, Anadolu'da kısadır; tek başına değil, değer artışı beklentisiyle birlikte okunmalıdır." },
+  ],
 };
 
 export function toolFaq(slug: string): FaqItem[] {

@@ -29,6 +29,9 @@ import PercentCalculator from "@/components/calculators/PercentCalculator";
 import DiscountCalculator from "@/components/calculators/DiscountCalculator";
 import FuelCalculator from "@/components/calculators/FuelCalculator";
 import MarginCalculator from "@/components/calculators/MarginCalculator";
+import RaiseCalculator from "@/components/calculators/RaiseCalculator";
+import InstallmentCalculator from "@/components/calculators/InstallmentCalculator";
+import RentYieldCalculator from "@/components/calculators/RentYieldCalculator";
 
 // 1 saat: TÜİK açıklama günü (her ayın 3'ü 10:00) yeni oran en geç 1 saatte görünür.
 export const revalidate = 3600;
@@ -40,7 +43,7 @@ interface ToolDef {
   metaTitle: string;
   desc: string;
   intro: string;
-  component: "doviz" | "altin" | "kredi" | "mevduat" | "enflasyon" | "bilesik" | "hissekz" | "kira" | "emekli" | "memur" | "temettu" | "maas" | "bes" | "oks" | "kdv" | "yuzde" | "indirim" | "yakit" | "marj";
+  component: "doviz" | "altin" | "kredi" | "mevduat" | "enflasyon" | "bilesik" | "hissekz" | "kira" | "emekli" | "memur" | "temettu" | "maas" | "bes" | "oks" | "kdv" | "yuzde" | "indirim" | "yakit" | "marj" | "zam" | "taksit" | "kirabilgi";
   related: { href: string; label: string }[];
 }
 
@@ -167,6 +170,48 @@ const TOOLS: Record<ToolSlug, ToolDef> = {
     related: [
       { href: "/araclar/memur-zammi-hesaplama", label: "Memur Zammı Hesaplama" },
       { href: "/araclar/enflasyon-hesaplama", label: "Enflasyon Hesaplama" },
+      { href: "/araclar", label: "Tüm Araçlar" },
+    ],
+  },
+  "zam-hesaplama": {
+    title: "Zam Hesaplama",
+    h1: "Zam Hesaplama — Oran ve Yeni Tutar",
+    metaTitle: "Zam Hesaplama — Zam Oranı, Yeni Tutar ve Yıllık Fark",
+    desc: "Mevcut tutar ve zam oranından yeni tutarı, aylık ve yıllık farkı hesaplayın; iki tutar vererek zam oranını bulun.",
+    intro:
+      "Maaş, kira veya herhangi bir tutar için iki yönlü hesap: oran verip yeni tutarı görün ya da eski/yeni tutarı yazıp zam oranını bulun. Aylık farkın yıllık karşılığı da gösterilir.",
+    component: "zam",
+    related: [
+      { href: "/araclar/emekli-zammi-hesaplama", label: "Emekli Zammı Hesaplama" },
+      { href: "/araclar/memur-zammi-hesaplama", label: "Memur Zammı Hesaplama" },
+      { href: "/araclar", label: "Tüm Araçlar" },
+    ],
+  },
+  "taksit-hesaplama": {
+    title: "Taksit Hesaplama",
+    h1: "Taksit Hesaplama — Vade Farkıyla Aylık Taksit",
+    metaTitle: "Taksit Hesaplama — Vade Farkı, Aylık Taksit ve Toplam Ödeme",
+    desc: "Peşin fiyat, taksit sayısı ve vade farkıyla aylık taksiti, toplam ödemeyi ve vade farkı tutarını hesaplayın.",
+    intro:
+      "Taksitli alışverişte peşin fiyat, taksit sayısı ve toplam vade farkını girin. Araç aylık taksiti, toplam ödemeyi ve peşin fiyata göre fazla ödenen tutarı gösterir.",
+    component: "taksit",
+    related: [
+      { href: "/araclar/kredi-faiz-hesaplama", label: "Kredi Faizi Hesaplama" },
+      { href: "/araclar/kar-marji-hesaplama", label: "Kâr Marjı Hesaplama" },
+      { href: "/araclar", label: "Tüm Araçlar" },
+    ],
+  },
+  "kira-getirisi-hesaplama": {
+    title: "Kira Getirisi Hesaplama",
+    h1: "Kira Getirisi Hesaplama — Brüt, Net ve Amortisman",
+    metaTitle: "Kira Getirisi Hesaplama — Brüt/Net Getiri ve Amortisman Süresi",
+    desc: "Konut fiyatı ve aylık kiradan brüt ve net kira getirisini, kaç yılda amorti ettiğini hesaplayın.",
+    intro:
+      "Konut fiyatını, aylık kirayı ve varsa aylık giderleri (aidat, tadilat fonu) girin. Araç brüt getiriyi, gider düşülmüş net getiriyi ve kirayla amortisman süresini hesaplar.",
+    component: "kirabilgi",
+    related: [
+      { href: "/araclar/kredi-faiz-hesaplama", label: "Kredi Faizi Hesaplama" },
+      { href: "/araclar/mevduat-faiz-hesaplama", label: "Mevduat Faizi Hesaplama" },
       { href: "/araclar", label: "Tüm Araçlar" },
     ],
   },
@@ -362,6 +407,9 @@ function Calculator({ kind, cpi }: { kind: ToolDef["component"]; cpi: Cpi }) {
     case "indirim": return <DiscountCalculator />;
     case "yakit": return <FuelCalculator />;
     case "marj": return <MarginCalculator />;
+    case "zam": return <RaiseCalculator />;
+    case "taksit": return <InstallmentCalculator />;
+    case "kirabilgi": return <RentYieldCalculator />;
   }
 }
 
